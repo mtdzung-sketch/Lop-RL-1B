@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Ngôn Ngữ / Select Language</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        max-width: 900px;
+        width: 100%;
+        overflow: hidden;
+        animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .header p {
+        opacity: 0.9;
+        font-size: 16px;
+    }
+
+    .language-selector {
+        padding: 40px 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+    }
+
+    .lang-button {
+        background: white;
+        border: 3px solid #e0e0e0;
+        border-radius: 15px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .lang-button:hover {
+        transform: translateY(-5px);
+        border-color: #667eea;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .lang-button:active {
+        transform: translateY(-2px);
+    }
+
+    .flag {
+        font-size: 48px;
+        line-height: 1;
+    }
+
+    .lang-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .content-display {
+        display: none;
+        padding: 40px 30px;
+        animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .content-display.active {
+        display: block;
+    }
+
+    .back-button {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .back-button:hover {
+        background: #5568d3;
+        transform: translateX(-5px);
+    }
+
+    .content-title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+    }
+
+    .infographic-container {
+        margin: 25px 0;
+        text-align: center;
+    }
+
+    .infographic-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .audio-player {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 25px;
+    }
+
+    .audio-player h3 {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    audio {
+        width: 100%;
+        outline: none;
+    }
+
+    .placeholder-message {
+        background: #fff3cd;
+        border: 2px dashed #ffc107;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        color: #856404;
+        margin: 20px 0;
+    }
+
+    .instructions {
+        background: #e7f3ff;
+        border-left: 4px solid #2196F3;
+        padding: 15px 20px;
+        margin-top: 20px;
+        border-radius: 5px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .instructions strong {
+        color: #1976D2;
+    }
+
+    @media (max-width: 600px) {
+        .header h1 {
+            font-size: 22px;
+        }
+        
+        .language-selector {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 30px 20px;
+        }
+
+        .flag {
+            font-size: 40px;
+        }
+
+        .content-display {
+            padding: 30px 20px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 Chọn Ngôn Ngữ của Bạn</h1>
+            <p>Select Your Language / Choisissez votre langue</p>
+        </div>
+
+```
+    <!-- Language Selection Screen -->
+    <div id="languageSelector" class="language-selector">
+        <div class="lang-button" onclick="showContent('en')">
+            <div class="flag">🇬🇧</div>
+            <div class="lang-name">English</div>
+        </div>
+        <div class="lang-button" onclick="showContent('fr')">
+            <div class="flag">🇫🇷</div>
+            <div class="lang-name">Français</div>
+        </div>
+        <div class="lang-button" onclick="showContent('la')">
+            <div class="flag">🏛️</div>
+            <div class="lang-name">Latina</div>
+        </div>
+        <div class="lang-button" onclick="showContent('zh')">
+            <div class="flag">🇨🇳</div>
+            <div class="lang-name">中文</div>
+        </div>
+        <div class="lang-button" onclick="showContent('ko')">
+            <div class="flag">🇰🇷</div>
+            <div class="lang-name">한국어</div>
+        </div>
+    </div>
+
+    <!-- Content Display (Hidden by default) -->
+    <div id="contentDisplay" class="content-display">
+        <button class="back-button" onclick="goBack()">
+            ← Quay lại / Back
+        </button>
+        
+        <h2 class="content-title" id="contentTitle">Nội dung</h2>
+
+        <!-- Infographic Section -->
+        <div class="infographic-container">
+            <div class="placeholder-message">
+                <h3>📊 Infographic sẽ hiển thị tại đây</h3>
+                <p>Thay thế URL hình ảnh trong code để hiển thị infographic của bạn</p>
+            </div>
+            <img id="infographic" src="" alt="Infographic" style="display: none;">
+        </div>
+
+        <!-- Audio Player Section -->
+        <div class="audio-player">
+            <h3>🎧 Nghe giới thiệu bằng âm thanh</h3>
+            <audio id="audioPlayer" controls>
+                <source id="audioSource" src="" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ phát audio.
+            </audio>
+        </div>
+
+        <div class="instructions">
+            <strong>📝 Hướng dẫn cập nhật nội dung:</strong><br>
+            1. Tìm phần <code>contentData</code> trong code JavaScript<br>
+            2. Thay thế các URL mẫu bằng link đến file infographic và audio của bạn<br>
+            3. Upload file lên Google Drive, Dropbox hoặc hosting của bạn<br>
+            4. Lưu file HTML và test thử
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu nội dung cho mỗi ngôn ngữ
+    const contentData = {
+        en: {
+            title: "English Content",
+            infographic: "https://via.placeholder.com/800x1000/667eea/ffffff?text=English+Infographic",
+            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        },
+        fr: {
+            title: "Contenu Français",
+            infographic: "https://via.placeholder.com/800x1000/764ba2/ffffff?text=Infographie+Française",
+            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+        },
+        la: {
+            title: "Contentus Latinus",
+            infographic: "https://via.placeholder.com/800x1000/f093fb/ffffff?text=Infographicum+Latinum",
+            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+        },
+        zh: {
+            title: "中文内容",
+            infographic: "https://via.placeholder.com/800x1000/4facfe/ffffff?text=中文信息图",
+            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+        },
+        ko: {
+            title: "한국어 콘텐츠",
+            infographic: "https://via.placeholder.com/800x1000/00f2fe/ffffff?text=한국어+인포그래픽",
+            audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+        }
+    };
+
+    function showContent(lang) {
+        const data = contentData[lang];
+        
+        // Ẩn language selector
+        document.getElementById('languageSelector').style.display = 'none';
+        
+        // Hiển thị content
+        const contentDisplay = document.getElementById('contentDisplay');
+        contentDisplay.classList.add('active');
+        
+        // Cập nhật title
+        document.getElementById('contentTitle').textContent = data.title;
+        
+        // Cập nhật infographic
+        const infographic = document.getElementById('infographic');
+        infographic.src = data.infographic;
+        infographic.style.display = 'block';
+        
+        // Cập nhật audio
+        const audioSource = document.getElementById('audioSource');
+        const audioPlayer = document.getElementById('audioPlayer');
+        audioSource.src = data.audio;
+        audioPlayer.load();
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+        
+        // Track event (có thể tích hợp Google Analytics)
+        console.log(`Language selected: ${lang}`);
+    }
+
+    function goBack() {
+        // Hiển thị language selector
+        document.getElementById('languageSelector').style.display = 'grid';
+        
+        // Ẩn content
+        const contentDisplay = document.getElementById('contentDisplay');
+        contentDisplay.classList.remove('active');
+        
+        // Dừng audio
+        document.getElementById('audioPlayer').pause();
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+
+    // Phát hiện ngôn ngữ trình duyệt và tự động chọn (tùy chọn)
+    window.addEventListener('load', function() {
+        const browserLang = navigator.language.split('-')[0];
+        const supportedLangs = ['en', 'fr', 'la', 'zh', 'ko'];
+        
+        // Có thể tự động chọn ngôn ngữ dựa trên trình duyệt
+        // showContent(supportedLangs.includes(browserLang) ? browserLang : 'en');
+    });
+</script>
+```
+
+</body>
+</html>
